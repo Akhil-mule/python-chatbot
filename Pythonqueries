@@ -1,0 +1,80 @@
+bot_name = "E.D.I.T.H"
+print(f"Hello! I am {bot_name}! How can I assist you today?")
+
+while True:
+    user_input = input("You: ").lower()
+
+    # greetings
+    if user_input in ["hi", "hello"]:
+        print(f"{bot_name}: Hi! How are you doing today, and how can I assist you?")
+
+    elif user_input in ["question", "i have a question to ask"]:
+        print(f"{bot_name}: Yeah sure, I'll help you with that!")
+
+    elif user_input in ["bye", "see you"]:
+        print(f"{bot_name}: Goodbye! Have a great day!")
+        break
+
+
+    elif user_input in ["looking good", "handsome"]:
+        print(f"{bot_name}: You mean like Akhil, uff he's hot 🥵")
+
+    # addition with error handling
+    elif user_input in ["add", "+"]:
+        try:
+            num1 = float(input("Enter the first number: "))
+            num2 = float(input("Enter the second number: "))
+            print(f"{bot_name}: The sum is {num1 + num2}")
+        except ValueError:
+            print(f"{bot_name}: Please enter valid numbers.")
+
+    # aggregate functions
+    elif user_input == "sum":
+        numbers = input("Enter numbers separated by spaces: ")
+        nums = [int(n) for n in numbers.split()]
+        print(f"{bot_name}: The sum is {sum(nums)}")
+
+    elif user_input == "max":
+        numbers = input("Enter numbers separated by spaces: ")
+        nums = [int(n) for n in numbers.split()]
+        print(f"{bot_name}: The maximum is {max(nums)}")
+
+    elif user_input == "min":
+        numbers = input("Enter numbers separated by spaces: ")
+        nums = [int(n) for n in numbers.split()]
+        print(f"{bot_name}: The minimum is {min(nums)}")
+
+    elif user_input == "avg":
+        numbers = input("Enter numbers separated by spaces: ")
+        nums = [int(n) for n in numbers.split()]
+        print(f"{bot_name}: The average is {sum(nums) / len(nums)}")
+
+    # boolean check
+    elif user_input == "even":
+        n = int(input("Enter a number: "))
+        if n % 2 == 0:
+            print(f"{bot_name}: {n} is even")
+        else:
+            print(f"{bot_name}: {n} is odd")
+
+    elif user_input == "compare":
+        a = int(input("First number: "))
+        b = int(input("Second number: "))
+        if a > b:
+            print(f"{bot_name}: {a} is greater than {b}")
+        elif b > a:
+            print(f"{bot_name}: {b} is greater than {a}")
+        else:
+            print(f"{bot_name}: Both are equal")
+
+    # grid feature
+    elif user_input == "grid":
+        print(f"{bot_name}: Here’s a 4x4 grid of *")
+        for i in range(4):          # 4 rows
+            for j in range(4):      # 4 columns
+                print("*", end=" ")
+            print()
+
+    # default response
+    else:
+        print(f"{bot_name}: I'm sorry, I didn't understand that. Please try again.")
